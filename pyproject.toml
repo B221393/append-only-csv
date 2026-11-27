@@ -1,0 +1,23 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "append-only-csv"
+version = "0.1.0"
+description = "追記専用CSVの破損・重複・時系列の逆転を検出するCLI"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+append-only-csv = "append_only_csv.__main__:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/append_only_csv"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
